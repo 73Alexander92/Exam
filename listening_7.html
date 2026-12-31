@@ -3,300 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آزمون شنیداری پایه هفتم</title>
+<title>Listening Test A</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    font-family:'Vazirmatn',Tahoma,sans-serif;
-    background:linear-gradient(160deg,#eef2ff 0%,#f0f9ff 50%,#ecfdf5 100%);
-    min-height:100vh;padding:16px;color:#0f172a;line-height:1.7;
-  }
-  .shell{max-width:520px;margin:0 auto}
-  .card{
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 40px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.04);
-    overflow:hidden;
-  }
-  header{
-    background:linear-gradient(135deg,#4f46e5,#6366f1);
-    color:#fff;padding:22px 20px;text-align:center;
-  }
-  header h1{font-size:1.2rem;font-weight:700;margin-bottom:4px}
-  header p{font-size:.85rem;opacity:.9}
-  .body{padding:20px}
-  .info{
-    background:#fffbeb;border:1px solid #fde68a;border-radius:14px;
-    padding:14px 16px;margin-bottom:18px;font-size:.88rem;color:#92400e;line-height:1.9;
-  }
-  label.field{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px;color:#334155}
-  input[type=text],select{
-    width:100%;padding:12px 14px;font-size:1rem;font-family:inherit;
-    border:1.5px solid #e2e8f0;border-radius:12px;background:#f8fafc;
-    transition:border .2s,box-shadow .2s;margin-bottom:14px;
-  }
-  input[type=text]:focus,select:focus{
-    outline:none;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.15);background:#fff;
-  }
-  .btn{
-    display:block;width:100%;padding:14px;font-size:1rem;font-family:inherit;font-weight:600;
-    border:0;border-radius:14px;cursor:pointer;
-    background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;
-    box-shadow:0 4px 14px rgba(79,70,229,.35);transition:transform .15s,box-shadow .15s;
-  }
-  .btn:active{transform:scale(.98)}
-  .btn.ghost{
-    background:#fff;color:#4f46e5;border:2px solid #c7d2fe;box-shadow:none;
-  }
-  .nav{display:flex;gap:10px;margin-top:20px}
-  .nav .btn{flex:1}
-  .pg{display:none}.pg.on{display:block}
-  .tag{
-    display:inline-flex;align-items:center;gap:4px;
-    background:#eef2ff;color:#4338ca;font-size:.75rem;font-weight:600;
-    padding:4px 12px;border-radius:999px;margin-bottom:10px;
-  }
-  .q{font-size:.95rem;font-weight:500;color:#1e293b;margin-bottom:14px;line-height:1.8}
-  .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .pic{
-    background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;
-    padding:14px 10px;text-align:center;transition:border .2s;
-  }
-  .pic:focus-within{border-color:#6366f1}
-  .pic .em{font-size:2.2rem;margin-bottom:6px}
-  .pic .cap{font-size:.8rem;color:#64748b;margin-bottom:8px}
-  .pic input{
-    width:48px;text-align:center;padding:8px;font-size:1.1rem;font-weight:700;
-    border:2px solid #c7d2fe;border-radius:10px;margin:0 auto;display:block;
-  }
-  .row{
-    background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;
-    padding:12px 14px;margin-bottom:8px;font-size:.9rem;
-    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  }
-  .row.en{direction:ltr;text-align:left;font-family:Georgia,serif}
-  .row select{width:auto;min-width:110px;margin:0;padding:8px 10px}
-  .box{
-    background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;
-    padding:16px;margin-bottom:12px;
-  }
-  .box h3{font-size:.95rem;color:#4f46e5;margin-bottom:10px}
-  .opt{
-    display:inline-flex;align-items:center;gap:6px;
-    background:#fff;border:1.5px solid #e2e8f0;border-radius:10px;
-    padding:8px 14px;margin:4px 6px 4px 0;cursor:pointer;font-size:.9rem;
-    transition:border .15s,background .15s;
-  }
-  .opt:has(input:checked){border-color:#6366f1;background:#eef2ff}
-  .opt input{margin:0}
-  .idcard{
-    background:linear-gradient(135deg,#eef2ff,#f0f9ff);
-    border:2px solid #c7d2fe;border-radius:16px;padding:18px;
-    direction:ltr;text-align:left;
-  }
-  .idcard label{direction:ltr;text-align:left;font-weight:600;font-size:.85rem;color:#4338ca;display:block;margin-bottom:4px}
-  .idcard input{direction:ltr;text-align:left;margin-bottom:12px}
-  #out{display:none;text-align:center;padding:28px 16px}
-  .stu-card{
-    background:#eef2ff;border:2px solid #c7d2fe;border-radius:16px;
-    padding:16px;margin-bottom:20px;text-align:right;font-size:.95rem;line-height:2;
-  }
-  .score-ring{
-    width:130px;height:130px;border-radius:50%;margin:0 auto 16px;
-    background:linear-gradient(135deg,#4f46e5,#818cf8);color:#fff;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    box-shadow:0 8px 24px rgba(79,70,229,.3);
-  }
-  .score-ring .num{font-size:2rem;font-weight:700}
-  .score-ring .of{font-size:.85rem;opacity:.9}
-  .pct{font-size:1.25rem;font-weight:600;color:#4f46e5;margin-bottom:8px}
-  .msg{color:#64748b;font-size:.9rem}
-  .hint{text-align:center;font-size:.8rem;color:#94a3b8;margin-top:12px}
-  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-  input,textarea,select{-webkit-user-select:text;user-select:text}
+body{font-family:Tahoma,Arial,sans-serif;background:#eef2f7;margin:0;padding:10px;direction:rtl}
+.b{max-width:480px;margin:0 auto;background:#fff;border-radius:10px;padding:14px}
+h1{font-size:17px;text-align:center;color:#1a365d;margin:0 0 4px}
+.s{text-align:center;font-size:12px;color:#666;margin-bottom:12px}
+label{display:block;margin:6px 0 3px;font-weight:bold;font-size:13px}
+input[type=text]{width:100%;padding:9px;font-size:16px;border:1px solid #aaa;border-radius:6px;box-sizing:border-box}
+.pg{display:none}
+.on{display:block}
+.q{font-size:13px;line-height:1.75;margin:8px 0;padding:8px;background:#f0f4f8;border-radius:6px}
+.tag{display:inline-block;background:#ebf8ff;color:#2b6cb0;font-size:11px;padding:2px 8px;border-radius:8px;margin-bottom:6px}
+.pic{display:inline-block;width:46%;margin:1.5%;padding:8px;border:1px solid #ddd;border-radius:8px;text-align:center;vertical-align:top;background:#fafafa}
+.pic .em{font-size:36px}
+.pic .cap{font-size:11px;color:#555;margin:4px 0}
+.pic input{width:42px;text-align:center;font-size:16px;padding:4px;border:2px solid #2b6cb0;border-radius:6px}
+.row{margin:6px 0;padding:8px;background:#f7fafc;border-radius:6px;font-size:13px}
+.en{direction:ltr;text-align:left}
+.opt{display:inline-block;margin:2px 4px;padding:4px 8px;background:#fff;border:1px solid #ccc;border-radius:6px;font-size:12px;cursor:pointer}
+.opt input{margin-left:3px}
+.nav{display:flex;gap:6px;margin-top:14px}
+button{flex:1;padding:11px;font-size:14px;font-family:Tahoma;border:0;border-radius:7px;background:#2b6cb0;color:#fff}
+button.g{background:#fff;color:#2b6cb0;border:2px solid #2b6cb0}
+#out{display:none;text-align:center;padding:24px 10px}
+.big{font-size:32px;font-weight:bold;color:#2b6cb0}
+.box{border:2px solid #e2e8f0;border-radius:8px;padding:10px;margin:8px 0;background:#f7fafc}
+.box h3{font-size:13px;color:#2b6cb0;margin-bottom:6px}
+.idcard{border:2px solid #2b6cb0;border-radius:8px;padding:12px;margin:8px 0;background:#f0f7ff;direction:ltr;text-align:left}
+.idcard label{direction:ltr;text-align:left}
+.idcard input{direction:ltr;text-align:left}
+
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+
 </style>
 </head>
 <body>
-<div class="shell">
-<div class="card">
-<header>
-  <h1>آزمون شنیداری زبان انگلیسی</h1>
-  <p>پایه هفتم · ۸ نمره · ۳۰ دقیقه</p>
-</header>
-<div class="body">
+<div class="b">
+<h1>آزمون شنیداری زبان انگلیسی پایه هفتم</h1>
+<div class="s">۸ نمره | مدت: ۳۰ دقیقه</div>
 
 <div class="pg on" id="p0">
-  <div class="info">
-    <b>شرایط آزمون</b><br>
-    • فقط ۱ بار شرکت مجاز است.<br>
-    • در پایان مشخصات دانش‌آموز، نمره و درصد نمایش داده می‌شود.
-  </div>
-  <label class="field">نام</label>
-  <input type="text" id="n1" autocomplete="off" placeholder="نام خود را وارد کنید">
-  <label class="field">نام خانوادگی</label>
-  <input type="text" id="n2" autocomplete="off" placeholder="نام خانوادگی">
-  <label class="field">نام پدر</label>
-  <input type="text" id="n3" autocomplete="off" placeholder="نام پدر">
-  <button class="btn" onclick="start()">شروع آزمون</button>
-  <p class="hint">حداکثر ۱ بار شرکت</p>
+<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;line-height:1.85;color:#92400e">
+<b>شرایط و بازه زمانی آزمون</b><br>
+• تاریخ: پنجشنبه ۱۰ دی ۱۴۰۵ (۳۱ دسامبر ۲۰۲۶)<br>
+• بازه‌های مجاز شرکت:<br>
+&nbsp;&nbsp;۱) ساعت ۱۰ تا ۱۱<br>
+&nbsp;&nbsp;۲) ساعت ۱۴ تا ۱۵<br>
+&nbsp;&nbsp;۳) ساعت ۱۸ تا ۱۹<br>
+• حداکثر ۲ بار شرکت مجاز است.<br>
+• در پایان فقط نمره و درصد نمایش داده می‌شود.
+</div>
+<label>نام</label><input type="text" id="n1" autocomplete="off">
+<label>نام خانوادگی</label><input type="text" id="n2" autocomplete="off">
+<label>نام پدر</label><input type="text" id="n3" autocomplete="off">
+<div class="nav"><button onclick="start()">شروع آزمون</button></div>
+<p style="text-align:center;font-size:11px;color:#888;margin-top:10px">حداکثر ۲ بار | در پایان فقط نمره و درصد</p>
 </div>
 
 <div class="pg" id="p1">
-  <span class="tag">سؤال ۱ · ۲ نمره</span>
-  <div class="q">۱. به فایل صوتی با دقت گوش کنید و تصاویر زیر را به ترتیب شماره‌گذاری کنید.</div>
-  <div class="pics">
-    <div class="pic"><div class="em">👨‍⚕️</div><div class="cap">پزشک</div><input type="text" id="p_doc" maxlength="1" inputmode="numeric"></div>
-    <div class="pic"><div class="em">👨‍🏫</div><div class="cap">معلم</div><input type="text" id="p_tch" maxlength="1" inputmode="numeric"></div>
-    <div class="pic"><div class="em">👦⚽</div><div class="cap">جوان / دانش‌آموز</div><input type="text" id="p_stu" maxlength="1" inputmode="numeric"></div>
-    <div class="pic"><div class="em">🧹👩</div><div class="cap">خانه‌دار</div><input type="text" id="p_hw" maxlength="1" inputmode="numeric"></div>
-  </div>
-  <div class="nav"><button class="btn ghost" onclick="go(0)">قبلی</button><button class="btn" onclick="go(2)">بعدی</button></div>
+<span class="tag">۲ نمره</span>
+<div class="q">۱. به فایل صوتی با دقت گوش کنید و تصاویر زیر را به ترتیب شماره گذاری کنید.</div>
+<div class="pic"><div class="em">👨‍⚕️</div><div class="cap">پزشک</div><input type="text" id="p_doc" maxlength="1" inputmode="numeric"></div>
+<div class="pic"><div class="em">👨‍🏫</div><div class="cap">معلم</div><input type="text" id="p_tch" maxlength="1" inputmode="numeric"></div>
+<div class="pic"><div class="em">👦⚽</div><div class="cap">جوان / دانش‌آموز</div><input type="text" id="p_stu" maxlength="1" inputmode="numeric"></div>
+<div class="pic"><div class="em">🧹👩</div><div class="cap">خانه‌دار</div><input type="text" id="p_hw" maxlength="1" inputmode="numeric"></div>
+<div class="nav"><button class="g" onclick="go(0)">قبلی</button><button onclick="go(2)">بعدی</button></div>
 </div>
 
 <div class="pg" id="p2">
-  <span class="tag">سؤال ۲ · ۲ نمره</span>
-  <div class="q">۲. به فایل صوتی گوش کنید. جمله‌های صحیح را با ✓ و غلط را با ✗ مشخص کنید.</div>
-  <div class="row en">1. Ali's father is a worker.
-    <select id="s1"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
-  <div class="row en">2. Mina is 18 years old.
-    <select id="s2"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
-  <div class="row en">3. Amir is my new classmate.
-    <select id="s3"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
-  <div class="row en">4. My mother is a housewife.
-    <select id="s4"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
-  <div class="row en">5. Her birthday is in Azar.
-    <select id="s5"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
-  <div class="row en">6. His last name is Kamali.
-    <select id="s6"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
-  <div class="row en">7. Her first name is Mobina.
-    <select id="s7"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
-  <div class="row en">8. She is a nurse.
-    <select id="s8"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
-  <div class="nav"><button class="btn ghost" onclick="go(1)">قبلی</button><button class="btn" onclick="go(3)">بعدی</button></div>
+<span class="tag">۲ نمره</span>
+<div class="q">۲. به فایل صوتی گوش کنید. جمله‌های صحیح را با ✓ و غلط را با ✗ مشخص کنید.</div>
+<div class="row en">1. Ali's father is a worker.
+<select id="s1"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
+<div class="row en">2. Mina is 18 years old.
+<select id="s2"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
+<div class="row en">3. Amir is my new classmate.
+<select id="s3"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
+<div class="row en">4. My mother is a housewife.
+<select id="s4"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
+<div class="row en">5. Her birthday is in Azar.
+<select id="s5"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
+<div class="row en">6. His last name is Kamali.
+<select id="s6"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
+<div class="row en">7. Her first name is Mobina.
+<select id="s7"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
+<div class="row en">8. She is a nurse.
+<select id="s8"><option value="">—</option><option value="T">✓ صحیح</option><option value="F">✗ غلط</option></select></div>
+<div class="nav"><button class="g" onclick="go(1)">قبلی</button><button onclick="go(3)">بعدی</button></div>
 </div>
 
 <div class="pg" id="p3">
-  <span class="tag">سؤال ۳ · ۲ نمره</span>
-  <div class="q">۳. به فایل صوتی گوش کنید و سن و ماه تولد هر شخص را علامت بزنید.</div>
-  <div class="box">
-    <h3>شخص ۱</h3>
-    <div style="margin-bottom:8px">سن:</div>
-    <label class="opt"><input type="radio" name="a1" value="15"> 15</label>
-    <label class="opt"><input type="radio" name="a1" value="50"> 50</label>
-    <div style="margin:12px 0 8px">ماه تولد:</div>
-    <label class="opt"><input type="radio" name="m1" value="Tir"> Tir</label>
-    <label class="opt"><input type="radio" name="m1" value="Azar"> Azar</label>
-  </div>
-  <div class="box">
-    <h3>شخص ۲</h3>
-    <div style="margin-bottom:8px">سن:</div>
-    <label class="opt"><input type="radio" name="a2" value="17"> 17</label>
-    <label class="opt"><input type="radio" name="a2" value="70"> 70</label>
-    <div style="margin:12px 0 8px">ماه تولد:</div>
-    <label class="opt"><input type="radio" name="m2" value="Mehr"> Mehr</label>
-    <label class="opt"><input type="radio" name="m2" value="Mordad"> Mordad</label>
-  </div>
-  <div class="nav"><button class="btn ghost" onclick="go(2)">قبلی</button><button class="btn" onclick="go(4)">بعدی</button></div>
+<span class="tag">۲ نمره</span>
+<div class="q">۳. به فایل صوتی گوش کنید و سن و ماه تولد هر شخص را علامت بزنید.</div>
+<div class="box">
+<h3>شخص ۱</h3>
+سن:
+<label class="opt"><input type="radio" name="a1" value="15"> 15</label>
+<label class="opt"><input type="radio" name="a1" value="50"> 50</label>
+<br>ماه تولد:
+<label class="opt"><input type="radio" name="m1" value="Tir"> Tir</label>
+<label class="opt"><input type="radio" name="m1" value="Azar"> Azar</label>
+</div>
+<div class="box">
+<h3>شخص ۲</h3>
+سن:
+<label class="opt"><input type="radio" name="a2" value="17"> 17</label>
+<label class="opt"><input type="radio" name="a2" value="70"> 70</label>
+<br>ماه تولد:
+<label class="opt"><input type="radio" name="m2" value="Mehr"> Mehr</label>
+<label class="opt"><input type="radio" name="m2" value="Mordad"> Mordad</label>
+</div>
+<div class="nav"><button class="g" onclick="go(2)">قبلی</button><button onclick="go(4)">بعدی</button></div>
 </div>
 
 <div class="pg" id="p4">
-  <span class="tag">سؤال ۴ · ۲ نمره</span>
-  <div class="q">۴. به فایل صوتی گوش کنید و کارت شناسایی را تکمیل کنید.</div>
-  <div class="idcard">
-    <label>First name:</label>
-    <input type="text" id="id_fn" autocomplete="off" placeholder="First name">
-    <label>Last name:</label>
-    <input type="text" id="id_ln" autocomplete="off" placeholder="Last name">
-    <label>Age:</label>
-    <input type="text" id="id_age" autocomplete="off" placeholder="Age">
-    <label>Job:</label>
-    <input type="text" id="id_job" autocomplete="off" placeholder="Job">
-  </div>
-  <div class="nav"><button class="btn ghost" onclick="go(3)">قبلی</button><button class="btn" onclick="finish()">پایان و مشاهده نمره</button></div>
+<span class="tag">۲ نمره</span>
+<div class="q">۴. به فایل صوتی گوش کنید و کارت شناسایی را تکمیل کنید.</div>
+<div class="idcard">
+<label>First name:</label>
+<input type="text" id="id_fn" autocomplete="off">
+<label>Last name:</label>
+<input type="text" id="id_ln" autocomplete="off">
+<label>Age:</label>
+<input type="text" id="id_age" autocomplete="off">
+<label>Job:</label>
+<input type="text" id="id_job" autocomplete="off">
+</div>
+<div class="nav"><button class="g" onclick="go(3)">قبلی</button><button onclick="finish()">پایان و نمره</button></div>
 </div>
 
 <div id="out">
-  <div class="stu-card" id="stu_info"></div>
-  <div class="score-ring">
-    <div class="num" id="sc">—</div>
-    <div class="of">از ۸</div>
-  </div>
-  <div class="pct" id="pc"></div>
-  <p class="msg" id="msg"></p>
-</div>
-
+<div style="background:#f0f7ff;border:2px solid #2b6cb0;border-radius:8px;padding:12px;margin-bottom:14px;text-align:right;font-size:14px;line-height:1.9" id="stu_info"></div>
+<div class="big" id="sc"></div>
+<p id="pc" style="font-size:18px;margin:8px 0"></p>
+<p id="msg" style="color:#555"></p>
 </div>
 </div>
-</div>
-
 <script>
-var K='listen1_dey1405_v3',d=JSON.parse(localStorage.getItem(K)||'{"n":0,"last":""}');
-if(d.n>=1){
-  document.querySelector('.card').innerHTML='<div style="text-align:center;padding:48px 24px"><div style="font-size:2.5rem;margin-bottom:12px">🔒</div><h2 style="color:#dc2626;margin-bottom:8px">محدودیت شرکت</h2><p style="color:#64748b">شما ۱ بار در این آزمون شرکت کرده‌اید.</p><p style="margin-top:16px;background:#f1f5f9;padding:12px;border-radius:12px;font-size:.9rem">'+d.last+'</p></div>';
+// ===== لینک گوگل اپس اسکریپت خود را اینجا بگذارید =====
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyymzHdd1OrHLhxYQ_4jfzjDcDdBempHMy-rMbzOTyexW6IT4QtlPI6zYhMUWcewtxp/exec';
+// =====================================================
+var K='listen1_dey1405_v1',d=JSON.parse(localStorage.getItem(K)||'{"n":0,"last":""}');
+if(d.n>=2){
+ document.querySelector('.b').innerHTML='<div style="text-align:center;padding:30px"><h2 style="color:#c00">محدودیت شرکت</h2><p>شما ۲ بار شرکت کرده‌اید.</p><p style="margin-top:12px">'+d.last+'</p></div>';
 }
 function go(i){
-  var p=document.querySelectorAll('.pg');
-  for(var j=0;j<p.length;j++) p[j].className='pg';
-  document.getElementById('p'+i).className='pg on';
-  window.scrollTo(0,0);
+ var p=document.querySelectorAll('.pg');
+ for(var j=0;j<p.length;j++) p[j].className='pg';
+ document.getElementById('p'+i).className='pg on';
+ window.scrollTo(0,0);
 }
+
+function inAllowedWindow(){
+  var now=new Date();
+  /* پنجشنبه ۱۰ دی ۱۴۰۵ ≈ 2026-12-31 */
+  if(now.getFullYear()!==2026||now.getMonth()!==11||now.getDate()!==31) return false;
+  var mins=now.getHours()*60+now.getMinutes();
+  return (mins>=600&&mins<660)||(mins>=840&&mins<900)||(mins>=1080&&mins<1140);
+}
+
 function start(){
-  if(!document.getElementById('n1').value.trim()||!document.getElementById('n2').value.trim()||!document.getElementById('n3').value.trim()){
-    alert('نام، نام خانوادگی و نام پدر را بنویسید');return;
-  }
-  go(1);
+ if(!inAllowedWindow()){alert("الان در بازه زمانی مجاز آزمون نیستید.\nبازه‌ها: ۱۰–۱۱ | ۱۴–۱۵ | ۱۸–۱۹\nتاریخ: پنجشنبه ۱۰ دی ۱۴۰۵");return;}
+ if(!document.getElementById('n1').value.trim()||!document.getElementById('n2').value.trim()||!document.getElementById('n3').value.trim()){
+  alert('نام، نام خانوادگی و نام پدر را بنویسید');return;
+ }
+ go(1);
 }
 function R(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
 function V(id){return (document.getElementById(id).value||'').trim().toLowerCase()}
 function finish(){
-  var s=0;
-  var ok=0;
-  if(V('p_tch')==='1') ok++;
-  if(V('p_hw')==='2') ok++;
-  if(V('p_stu')==='3') ok++;
-  if(V('p_doc')==='4') ok++;
-  s += ok*0.5;
+ var s=0;
 
-  var ans2={s1:'T',s2:'F',s3:'F',s4:'T',s5:'T',s6:'T',s7:'T',s8:'T'};
-  var c2=0;
-  for(var i=1;i<=8;i++){
-    var v=document.getElementById('s'+i).value;
-    if(v && v===ans2['s'+i]) c2++;
+ /* Q1 order based on audio:
+    1.English teacher  2.housewife  3.sports teacher (young)  4.doctor
+    pics: doctor, teacher, young, housewife  →  4, 1, 3, 2 */
+ var ok=0;
+ if(V('p_tch')==='1') ok++;
+ if(V('p_hw')==='2') ok++;
+ if(V('p_stu')==='3') ok++;
+ if(V('p_doc')==='4') ok++;
+ s += ok*0.5;
+
+ /* Q2 T/F answer key */
+ var ans2={s1:'T',s2:'F',s3:'F',s4:'T',s5:'T',s6:'T',s7:'T',s8:'T'};
+ var c2=0;
+ for(var i=1;i<=8;i++){
+  var v=document.getElementById('s'+i).value;
+  if(v && v===ans2['s'+i]) c2++;
+ }
+ s += c2*0.25;
+
+ /* Q3: person1 = 15, Azar | person2 = 70, Mordad */
+ if(R('a1')==='15') s+=0.5;
+ if(R('m1')==='Azar') s+=0.5;
+ if(R('a2')==='70') s+=0.5;
+ if(R('m2')==='Mordad') s+=0.5;
+
+ /* Q4: Babak Asadi 25 baker */
+ if(V('id_fn')==='babak') s+=0.5;
+ if(V('id_ln')==='asadi') s+=0.5;
+ if(V('id_age')==='25') s+=0.5;
+ if(V('id_job')==='baker') s+=0.5;
+
+ if(s>8) s=8;
+ s=Math.round(s*10)/10;
+ var pct=Math.round(s/8*100);
+ var nm=document.getElementById('n1').value.trim();
+ var fam=document.getElementById('n2').value.trim();
+ var fat=document.getElementById('n3').value.trim();
+ d.n++;
+ d.last=nm+' '+fam+' — '+s+' / 8 — '+pct+'٪';
+ localStorage.setItem(K,JSON.stringify(d));
+ document.querySelectorAll('.pg').forEach(function(x){x.style.display='none'});
+ document.getElementById('out').style.display='block';
+ 
+ // ارسال نتیجه فقط برای معلم (بی‌صدا)
+ try {
+  if (SCRIPT_URL && SCRIPT_URL.indexOf('http') === 0) {
+   fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'text/plain'},
+    body: JSON.stringify({
+     datetime: new Date().toLocaleString('fa-IR'),
+     firstName: nm,
+     lastName: fam,
+     fatherName: fat,
+     score: s,
+     percent: pct,
+     exam: 'پایه هفتم',
+     attempt: d.n
+    })
+   });
   }
-  s += c2*0.25;
-
-  if(R('a1')==='15') s+=0.5;
-  if(R('m1')==='Azar') s+=0.5;
-  if(R('a2')==='70') s+=0.5;
-  if(R('m2')==='Mordad') s+=0.5;
-
-  if(V('id_fn')==='babak') s+=0.5;
-  if(V('id_ln')==='asadi') s+=0.5;
-  if(V('id_age')==='25') s+=0.5;
-  if(V('id_job')==='baker') s+=0.5;
-
-  if(s>8) s=8;
-  s=Math.round(s*10)/10;
-  var pct=Math.round(s/8*100);
-  var nm=document.getElementById('n1').value.trim();
-  var fam=document.getElementById('n2').value.trim();
-  var fat=document.getElementById('n3').value.trim();
-  d.n++;
-  d.last=nm+' '+fam+' — '+s+' / 8 — '+pct+'٪';
-  localStorage.setItem(K,JSON.stringify(d));
-  document.querySelectorAll('.pg').forEach(function(x){x.style.display='none'});
-  document.getElementById('out').style.display='block';
-  document.getElementById('stu_info').innerHTML=
-    '<b>نام:</b> '+nm+'<br>'+
-    '<b>نام خانوادگی:</b> '+fam+'<br>'+
-    '<b>نام پدر:</b> '+fat;
-  document.getElementById('sc').innerHTML=s;
-  document.getElementById('pc').innerHTML='درصد: '+pct+'٪';
-  document.getElementById('msg').innerHTML='تلاش '+d.n+' از ۱';
+ } catch(e) {}
+ 
+ document.getElementById('stu_info').innerHTML=
+  '<b>نام:</b> '+nm+'<br>'+
+  '<b>نام خانوادگی:</b> '+fam+'<br>'+
+  '<b>نام پدر:</b> '+fat;
+ document.getElementById('sc').innerHTML=s+' / 8';
+ document.getElementById('pc').innerHTML='درصد: '+pct+'٪';
+ document.getElementById('msg').innerHTML='تلاش '+d.n+' از ۲';
 }
+
 document.addEventListener('copy',function(e){e.preventDefault()});
 document.addEventListener('cut',function(e){e.preventDefault()});
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
+document.addEventListener('keyup',function(e){if(e.key==='PrintScreen'){navigator.clipboard&&navigator.clipboard.writeText('');}});
+
 </script>
 </body>
 </html>
