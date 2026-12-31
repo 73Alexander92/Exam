@@ -3,317 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آزمون شنیداری پایه هشتم</title>
+<title>آزمون شنیداری انگلیسی</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    font-family:'Vazirmatn',Tahoma,sans-serif;
-    background:linear-gradient(160deg,#fdf4ff 0%,#f0f9ff 50%,#ecfeff 100%);
-    min-height:100vh;padding:16px;color:#0f172a;line-height:1.7;
-  }
-  .shell{max-width:520px;margin:0 auto}
-  .card{
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 40px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.04);
-    overflow:hidden;
-  }
-  header{
-    background:linear-gradient(135deg,#7c3aed,#a78bfa);
-    color:#fff;padding:22px 20px;text-align:center;
-  }
-  header h1{font-size:1.2rem;font-weight:700;margin-bottom:4px}
-  header p{font-size:.85rem;opacity:.9}
-  .body{padding:20px}
-  .info{
-    background:#faf5ff;border:1px solid #e9d5ff;border-radius:14px;
-    padding:14px 16px;margin-bottom:18px;font-size:.88rem;color:#6b21a8;line-height:1.9;
-  }
-  label.field{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px;color:#334155}
-  input[type=text],select{
-    width:100%;padding:12px 14px;font-size:1rem;font-family:inherit;
-    border:1.5px solid #e2e8f0;border-radius:12px;background:#f8fafc;
-    transition:border .2s,box-shadow .2s;margin-bottom:14px;
-  }
-  input[type=text]:focus,select:focus{
-    outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.15);background:#fff;
-  }
-  .btn{
-    display:block;width:100%;padding:14px;font-size:1rem;font-family:inherit;font-weight:600;
-    border:0;border-radius:14px;cursor:pointer;
-    background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;
-    box-shadow:0 4px 14px rgba(124,58,237,.35);transition:transform .15s;
-  }
-  .btn:active{transform:scale(.98)}
-  .btn.ghost{
-    background:#fff;color:#7c3aed;border:2px solid #ddd6fe;box-shadow:none;
-  }
-  .nav{display:flex;gap:10px;margin-top:20px}
-  .nav .btn{flex:1}
-  .pg{display:none}.pg.on{display:block}
-  .tag{
-    display:inline-flex;align-items:center;
-    background:#f3e8ff;color:#6b21a8;font-size:.75rem;font-weight:600;
-    padding:4px 12px;border-radius:999px;margin-bottom:10px;
-  }
-  .q{font-size:.95rem;font-weight:500;color:#1e293b;margin-bottom:14px;line-height:1.8}
-  .row{
-    background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;
-    padding:14px;margin-bottom:10px;font-size:.9rem;
-  }
-  .row.en{direction:ltr;text-align:left}
-  .row b{display:block;margin-bottom:8px;font-family:Georgia,serif}
-  .opt{
-    display:block;padding:10px 12px;margin:4px 0;
-    background:#fff;border:1.5px solid #e2e8f0;border-radius:10px;
-    cursor:pointer;font-size:.9rem;transition:border .15s,background .15s;
-  }
-  .opt:has(input:checked){border-color:#8b5cf6;background:#f5f3ff}
-  .opt input{margin-left:8px}
-  table{width:100%;border-collapse:separate;border-spacing:0;font-size:.88rem;border-radius:12px;overflow:hidden}
-  th{background:#f3e8ff;color:#6b21a8;padding:10px;text-align:center;font-weight:600}
-  td{border:1px solid #e9d5ff;padding:10px;text-align:center;background:#fff}
-  td select{width:100%;margin:0;padding:8px;font-size:.85rem}
-  td input[type=text]{width:100%;margin:0;padding:8px;font-size:.9rem}
-  .fill-row{
-    background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;
-    padding:12px 14px;margin-bottom:8px;font-size:.9rem;
-    direction:ltr;text-align:left;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  }
-  .fill-row input{flex:1;min-width:120px;margin:0;padding:8px 12px}
-  #out{display:none;text-align:center;padding:28px 16px}
-  .stu-card{
-    background:#faf5ff;border:2px solid #e9d5ff;border-radius:16px;
-    padding:16px;margin-bottom:20px;text-align:right;font-size:.95rem;line-height:2;
-  }
-  .score-ring{
-    width:130px;height:130px;border-radius:50%;margin:0 auto 16px;
-    background:linear-gradient(135deg,#7c3aed,#c4b5fd);color:#fff;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    box-shadow:0 8px 24px rgba(124,58,237,.3);
-  }
-  .score-ring .num{font-size:2rem;font-weight:700}
-  .score-ring .of{font-size:.85rem;opacity:.9}
-  .pct{font-size:1.25rem;font-weight:600;color:#7c3aed;margin-bottom:8px}
-  .msg{color:#64748b;font-size:.9rem}
-  .hint{text-align:center;font-size:.8rem;color:#94a3b8;margin-top:12px}
-  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-  input,textarea,select{-webkit-user-select:text;user-select:text}
+body{font-family:Tahoma,Arial,sans-serif;background:#eef2f7;margin:0;padding:10px;direction:rtl}
+.b{max-width:480px;margin:0 auto;background:#fff;border-radius:10px;padding:14px}
+h1{font-size:17px;text-align:center;color:#1a365d;margin:0 0 4px}
+.s{text-align:center;font-size:12px;color:#666;margin-bottom:12px}
+label{display:block;margin:6px 0 3px;font-weight:bold;font-size:13px}
+input[type=text]{width:100%;padding:9px;font-size:16px;border:1px solid #aaa;border-radius:6px;box-sizing:border-box}
+.pg{display:none}
+.on{display:block}
+.q{font-size:13px;line-height:1.75;margin:8px 0;padding:8px;background:#f0f4f8;border-radius:6px}
+.tag{display:inline-block;background:#ebf8ff;color:#2b6cb0;font-size:11px;padding:2px 8px;border-radius:8px;margin-bottom:6px}
+.row{margin:8px 0;padding:8px;background:#f7fafc;border-radius:6px;font-size:13px}
+.en{direction:ltr;text-align:left}
+.opt{display:block;padding:6px 8px;margin:3px 0;background:#fff;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px}
+.opt input{margin-left:6px}
+.nav{display:flex;gap:6px;margin-top:14px}
+button{flex:1;padding:11px;font-size:14px;font-family:Tahoma;border:0;border-radius:7px;background:#2b6cb0;color:#fff}
+button.g{background:#fff;color:#2b6cb0;border:2px solid #2b6cb0}
+#out{display:none;text-align:center;padding:24px 10px}
+.big{font-size:32px;font-weight:bold;color:#2b6cb0}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}
+td,th{border:1px solid #ccc;padding:6px;text-align:center}
+th{background:#e2e8f0}
+select{font-size:13px;padding:4px;border:1px solid #aaa;border-radius:4px}
+
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+
 </style>
 </head>
 <body>
-<div class="shell">
-<div class="card">
-<header>
-  <h1>آزمون شنیداری زبان انگلیسی</h1>
-  <p>پایه هشتم · ۸ نمره · ۳۰ دقیقه</p>
-</header>
-<div class="body">
+<div class="b">
+<h1>آزمون شنیداری زبان انگلیسی پایه هشتم</h1>
+<div class="s">۸ نمره | مدت: ۳۰ دقیقه</div>
 
 <div class="pg on" id="p0">
-  <div class="info">
-    <b>شرایط آزمون</b><br>
-    • فقط ۱ بار شرکت مجاز است.<br>
-    • در پایان مشخصات دانش‌آموز، نمره و درصد نمایش داده می‌شود.
-  </div>
-  <label class="field">نام</label>
-  <input type="text" id="n1" autocomplete="off" placeholder="نام خود را وارد کنید">
-  <label class="field">نام خانوادگی</label>
-  <input type="text" id="n2" autocomplete="off" placeholder="نام خانوادگی">
-  <label class="field">نام پدر</label>
-  <input type="text" id="n3" autocomplete="off" placeholder="نام پدر">
-  <button class="btn" onclick="start()">شروع آزمون</button>
-  <p class="hint">حداکثر ۱ بار شرکت</p>
+<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;line-height:1.85;color:#92400e">
+<b>شرایط و بازه زمانی آزمون</b><br>
+• تاریخ: پنجشنبه ۱۰ دی ۱۴۰۵ (۳۱ دسامبر ۲۰۲۶)<br>
+• بازه‌های مجاز شرکت:<br>
+&nbsp;&nbsp;۱) ساعت ۱۰ تا ۱۱<br>
+&nbsp;&nbsp;۲) ساعت ۱۴ تا ۱۵<br>
+&nbsp;&nbsp;۳) ساعت ۱۸ تا ۱۹<br>
+• حداکثر ۲ بار شرکت مجاز است.<br>
+• در پایان فقط نمره و درصد نمایش داده می‌شود.
+</div>
+<label>نام</label><input type="text" id="n1" autocomplete="off">
+<label>نام خانوادگی</label><input type="text" id="n2" autocomplete="off">
+<label>نام پدر</label><input type="text" id="n3" autocomplete="off">
+<div class="nav"><button onclick="start()">شروع آزمون</button></div>
+<p style="text-align:center;font-size:11px;color:#888;margin-top:10px">حداکثر ۲ بار شرکت | در پایان فقط نمره و درصد</p>
 </div>
 
 <div class="pg" id="p1">
-  <span class="tag">سؤال ۱ · ۲ نمره</span>
-  <div class="q">۱. سارا در مورد ملیت دوستان خود صحبت می‌کند. به او گوش کنید و ملیت آن‌ها را پیدا کنید.</div>
-  <div class="row en"><b>1. Valentina is from …………</b>
-    <label class="opt"><input type="radio" name="q1" value="Spain"> Spain</label>
-    <label class="opt"><input type="radio" name="q1" value="Italy"> Italy</label>
-    <label class="opt"><input type="radio" name="q1" value="France"> France</label>
-  </div>
-  <div class="row en"><b>2. Lisa is from …………</b>
-    <label class="opt"><input type="radio" name="q2" value="Iran"> Iran</label>
-    <label class="opt"><input type="radio" name="q2" value="France"> France</label>
-    <label class="opt"><input type="radio" name="q2" value="Argentina"> Argentina</label>
-  </div>
-  <div class="row en"><b>3. Is Rose from …………? Yes, she is.</b>
-    <label class="opt"><input type="radio" name="q3" value="America"> America</label>
-    <label class="opt"><input type="radio" name="q3" value="England"> England</label>
-    <label class="opt"><input type="radio" name="q3" value="Australia"> Australia</label>
-  </div>
-  <div class="row en"><b>4. Where's Maiko from? She's from …………</b>
-    <label class="opt"><input type="radio" name="q4" value="Japan"> Japan</label>
-    <label class="opt"><input type="radio" name="q4" value="China"> China</label>
-    <label class="opt"><input type="radio" name="q4" value="Brazil"> Brazil</label>
-  </div>
-  <div class="nav"><button class="btn ghost" onclick="go(0)">قبلی</button><button class="btn" onclick="go(2)">بعدی</button></div>
+<span class="tag">۲ نمره</span>
+<div class="q">۱. سارا در مورد ملیت دوستان خود صحبت می‌کند. به او گوش کنید و ملیت آن‌ها را پیدا کنید.</div>
+<div class="row en"><b>1. Valentina is from …………</b>
+<label class="opt"><input type="radio" name="q1" value="Spain"> Spain</label>
+<label class="opt"><input type="radio" name="q1" value="Italy"> Italy</label>
+<label class="opt"><input type="radio" name="q1" value="France"> France</label>
+</div>
+<div class="row en"><b>2. Lisa is from …………</b>
+<label class="opt"><input type="radio" name="q2" value="Iran"> Iran</label>
+<label class="opt"><input type="radio" name="q2" value="France"> France</label>
+<label class="opt"><input type="radio" name="q2" value="Argentina"> Argentina</label>
+</div>
+<div class="row en"><b>3. Is Rose from …………? Yes, she is.</b>
+<label class="opt"><input type="radio" name="q3" value="America"> America</label>
+<label class="opt"><input type="radio" name="q3" value="England"> England</label>
+<label class="opt"><input type="radio" name="q3" value="Australia"> Australia</label>
+</div>
+<div class="row en"><b>4. Where's Maiko from? She's from …………</b>
+<label class="opt"><input type="radio" name="q4" value="Japan"> Japan</label>
+<label class="opt"><input type="radio" name="q4" value="China"> China</label>
+<label class="opt"><input type="radio" name="q4" value="Brazil"> Brazil</label>
+</div>
+<div class="nav"><button class="g" onclick="go(0)">قبلی</button><button onclick="go(2)">بعدی</button></div>
 </div>
 
 <div class="pg" id="p2">
-  <span class="tag">سؤال ۲ · ۱ نمره</span>
-  <div class="q">۲. به فایل صوتی گوش کنید و نام هر فرد را به فعالیت مربوط وصل کنید.</div>
-  <div class="row en" style="padding:0;overflow:hidden">
-    <table>
-      <tr><th>Name</th><th>Ability</th></tr>
-      <tr><td>1. Danial</td><td>
-        <select id="m1"><option value="">—</option>
-        <option value="a">a) take photos</option>
-        <option value="b">b) swim</option>
-        <option value="c">c) play football</option>
-        <option value="d">d) draw</option></select></td></tr>
-      <tr><td>2. Mohsen</td><td>
-        <select id="m2"><option value="">—</option>
-        <option value="a">a) take photos</option>
-        <option value="b">b) swim</option>
-        <option value="c">c) play football</option>
-        <option value="d">d) draw</option></select></td></tr>
-      <tr><td>3. Reza</td><td>
-        <select id="m3"><option value="">—</option>
-        <option value="a">a) take photos</option>
-        <option value="b">b) swim</option>
-        <option value="c">c) play football</option>
-        <option value="d">d) draw</option></select></td></tr>
-      <tr><td>4. Aidin</td><td>
-        <select id="m4"><option value="">—</option>
-        <option value="a">a) take photos</option>
-        <option value="b">b) swim</option>
-        <option value="c">c) play football</option>
-        <option value="d">d) draw</option></select></td></tr>
-    </table>
-  </div>
-  <div class="nav"><button class="btn ghost" onclick="go(1)">قبلی</button><button class="btn" onclick="go(3)">بعدی</button></div>
+<span class="tag">۱ نمره</span>
+<div class="q">۲. به فایل صوتی گوش کنید و نام هر فرد را به فعالیت مربوط وصل کنید.</div>
+<div class="row en">
+<table>
+<tr><th>Name</th><th>Ability</th></tr>
+<tr><td>1. Danial</td><td>
+<select id="m1"><option value="">—</option>
+<option value="a">a) take photos</option>
+<option value="b">b) swim</option>
+<option value="c">c) play football</option>
+<option value="d">d) draw</option></select></td></tr>
+<tr><td>2. Mohsen</td><td>
+<select id="m2"><option value="">—</option>
+<option value="a">a) take photos</option>
+<option value="b">b) swim</option>
+<option value="c">c) play football</option>
+<option value="d">d) draw</option></select></td></tr>
+<tr><td>3. Reza</td><td>
+<select id="m3"><option value="">—</option>
+<option value="a">a) take photos</option>
+<option value="b">b) swim</option>
+<option value="c">c) play football</option>
+<option value="d">d) draw</option></select></td></tr>
+<tr><td>4. Aidin</td><td>
+<select id="m4"><option value="">—</option>
+<option value="a">a) take photos</option>
+<option value="b">b) swim</option>
+<option value="c">c) play football</option>
+<option value="d">d) draw</option></select></td></tr>
+</table>
+</div>
+<div class="nav"><button class="g" onclick="go(1)">قبلی</button><button onclick="go(3)">بعدی</button></div>
 </div>
 
 <div class="pg" id="p3">
-  <span class="tag">سؤال ۳ · ۳ نمره</span>
-  <div class="q">۳. جاهای خالی را با کلمه مناسب کامل کنید.</div>
-  <div class="fill-row">1. I can <input type="text" id="f1" placeholder="..."></div>
-  <div class="fill-row">2. My mother can <input type="text" id="f2" placeholder="..."></div>
-  <div class="fill-row">3. My father can <input type="text" id="f3" placeholder="..."> very well.</div>
-  <div class="fill-row">4. My grandfather can <input type="text" id="f4" placeholder="..."></div>
-  <div class="fill-row">5. My grandmother can <input type="text" id="f5" placeholder="..."></div>
-  <div class="fill-row">6. My brother is good at <input type="text" id="f6" placeholder="..."></div>
-  <div class="nav"><button class="btn ghost" onclick="go(2)">قبلی</button><button class="btn" onclick="go(4)">بعدی</button></div>
+<span class="tag">۳ نمره</span>
+<div class="q">۳. جاهای خالی را با کلمه مناسب کامل کنید.</div>
+<div class="row en">1. I can <input type="text" id="f1" style="width:70%"></div>
+<div class="row en">2. My mother can <input type="text" id="f2" style="width:55%"></div>
+<div class="row en">3. My father can <input type="text" id="f3" style="width:40%"> very well.</div>
+<div class="row en">4. My grandfather can <input type="text" id="f4" style="width:55%"></div>
+<div class="row en">5. My grandmother can <input type="text" id="f5" style="width:50%"></div>
+<div class="row en">6. My brother is good at <input type="text" id="f6" style="width:50%"></div>
+<div class="nav"><button class="g" onclick="go(2)">قبلی</button><button onclick="go(4)">بعدی</button></div>
 </div>
 
 <div class="pg" id="p4">
-  <span class="tag">سؤال ۴ · ۲ نمره</span>
-  <div class="q">۴. به مکالمه‌ها گوش کنید و جدول را کامل کنید.</div>
-  <div class="row en" style="padding:0;overflow:hidden">
-    <table>
-      <tr><th>#</th><th>Health problem</th><th>Advice</th></tr>
-      <tr>
-        <td>1</td>
-        <td>the flu</td>
-        <td>Go to the doctor and get <input type="text" id="h1" placeholder="..."></td>
-      </tr>
-      <tr>
-        <td>2</td>
-        <td><input type="text" id="h2" placeholder="..."></td>
-        <td>You should drink orange juice</td>
-      </tr>
-      <tr>
-        <td>3</td>
-        <td><input type="text" id="h3" placeholder="..."></td>
-        <td>You shouldn't eat ice-cream</td>
-      </tr>
-      <tr>
-        <td>4</td>
-        <td>Sore eyes</td>
-        <td>You shouldn't work with a <input type="text" id="h4" placeholder="..."> a lot</td>
-      </tr>
-    </table>
-  </div>
-  <div class="nav"><button class="btn ghost" onclick="go(3)">قبلی</button><button class="btn" onclick="finish()">پایان و مشاهده نمره</button></div>
+<span class="tag">۲ نمره</span>
+<div class="q">۴. به مکالمه‌ها گوش کنید و جدول را کامل کنید.</div>
+<div class="row en">
+<table>
+<tr><th>#</th><th>Health problem</th><th>Advice</th></tr>
+<tr>
+<td>1</td>
+<td>the flu</td>
+<td>Go to the doctor and get <input type="text" id="h1" style="width:100px"></td>
+</tr>
+<tr>
+<td>2</td>
+<td><input type="text" id="h2" style="width:110px"></td>
+<td>You should drink orange juice</td>
+</tr>
+<tr>
+<td>3</td>
+<td><input type="text" id="h3" style="width:110px"></td>
+<td>You shouldn't eat ice-cream</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sore eyes</td>
+<td>You shouldn't work with a <input type="text" id="h4" style="width:90px"> a lot</td>
+</tr>
+</table>
+</div>
+<div class="nav"><button class="g" onclick="go(3)">قبلی</button><button onclick="finish()">پایان و نمره</button></div>
 </div>
 
 <div id="out">
-  <div class="stu-card" id="stu_info"></div>
-  <div class="score-ring">
-    <div class="num" id="sc">—</div>
-    <div class="of">از ۸</div>
-  </div>
-  <div class="pct" id="pc"></div>
-  <p class="msg" id="msg"></p>
-</div>
-
+<div style="background:#f0f7ff;border:2px solid #2b6cb0;border-radius:8px;padding:12px;margin-bottom:14px;text-align:right;font-size:14px;line-height:1.9" id="stu_info"></div>
+<div class="big" id="sc"></div>
+<p id="pc" style="font-size:18px;margin:8px 0"></p>
+<p id="msg" style="color:#555"></p>
 </div>
 </div>
-</div>
-
 <script>
-var K='listen2_dey1405_v3',d=JSON.parse(localStorage.getItem(K)||'{"n":0,"last":""}');
-if(d.n>=1){
-  document.querySelector('.card').innerHTML='<div style="text-align:center;padding:48px 24px"><div style="font-size:2.5rem;margin-bottom:12px">🔒</div><h2 style="color:#dc2626;margin-bottom:8px">محدودیت شرکت</h2><p style="color:#64748b">شما ۱ بار در این آزمون شرکت کرده‌اید.</p><p style="margin-top:16px;background:#f1f5f9;padding:12px;border-radius:12px;font-size:.9rem">'+d.last+'</p></div>';
+// ===== لینک گوگل اپس اسکریپت خود را اینجا بگذارید =====
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyymzHdd1OrHLhxYQ_4jfzjDcDdBempHMy-rMbzOTyexW6IT4QtlPI6zYhMUWcewtxp/exec';
+// ========================================================
+var K='listen2_dey1405_v1',d=JSON.parse(localStorage.getItem(K)||'{"n":0,"last":""}');
+if(d.n>=2){
+ document.querySelector('.b').innerHTML='<div style="text-align:center;padding:30px"><h2 style="color:#c00">محدودیت شرکت</h2><p>شما ۲ بار در این آزمون شرکت کرده‌اید.</p><p style="margin-top:12px">'+d.last+'</p></div>';
 }
 function go(i){
-  var p=document.querySelectorAll('.pg');
-  for(var j=0;j<p.length;j++) p[j].className='pg';
-  document.getElementById('p'+i).className='pg on';
-  window.scrollTo(0,0);
+ var p=document.querySelectorAll('.pg');
+ for(var j=0;j<p.length;j++) p[j].className='pg';
+ document.getElementById('p'+i).className='pg on';
+ window.scrollTo(0,0);
 }
+
+function inAllowedWindow(){
+  var now=new Date();
+  /* پنجشنبه ۱۰ دی ۱۴۰۵ ≈ 2026-12-31 */
+  if(now.getFullYear()!==2026||now.getMonth()!==11||now.getDate()!==31) return false;
+  var mins=now.getHours()*60+now.getMinutes();
+  return (mins>=600&&mins<660)||(mins>=840&&mins<900)||(mins>=1080&&mins<1140);
+}
+
 function start(){
-  if(!document.getElementById('n1').value.trim()||!document.getElementById('n2').value.trim()||!document.getElementById('n3').value.trim()){
-    alert('نام، نام خانوادگی و نام پدر را بنویسید');return;
-  }
-  go(1);
+ if(!inAllowedWindow()){alert("الان در بازه زمانی مجاز آزمون نیستید.\nبازه‌ها: ۱۰–۱۱ | ۱۴–۱۵ | ۱۸–۱۹\nتاریخ: پنجشنبه ۱۰ دی ۱۴۰۵");return;}
+ if(!document.getElementById('n1').value.trim()||!document.getElementById('n2').value.trim()||!document.getElementById('n3').value.trim()){
+  alert('نام، نام خانوادگی و نام پدر را بنویسید');return;
+ }
+ go(1);
 }
 function R(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
 function V(id){return (document.getElementById(id).value||'').trim().toLowerCase()}
 function has(id, words){
-  var v=V(id);
-  for(var i=0;i<words.length;i++) if(v.indexOf(words[i])>=0) return true;
-  return false;
+ var v=V(id);
+ for(var i=0;i<words.length;i++) if(v.indexOf(words[i])>=0) return true;
+ return false;
 }
 function finish(){
-  var s=0;
-  if(R('q1')==='Italy') s+=0.5;
-  if(R('q2')==='France') s+=0.5;
-  if(R('q3')==='America') s+=0.5;
-  if(R('q4')==='Japan') s+=0.5;
+ var s=0;
 
-  if(V('m1')==='b') s+=0.25;
-  if(V('m2')==='d') s+=0.25;
-  if(V('m3')==='a') s+=0.25;
-  if(V('m4')==='c') s+=0.25;
+ /* Q1: Italy, France, America, Japan — 0.5 each */
+ if(R('q1')==='Italy') s+=0.5;
+ if(R('q2')==='France') s+=0.5;
+ if(R('q3')==='America') s+=0.5;
+ if(R('q4')==='Japan') s+=0.5;
 
-  if(has('f1',['ride','bicycle','bike'])) s+=0.5;
-  if(has('f2',['make','cake'])) s+=0.5;
-  if(has('f3',['swim'])) s+=0.5;
-  if(has('f4',['puzzle','do a puzzle'])) s+=0.5;
-  if(has('f5',['tell','stor'])) s+=0.5;
-  if(has('f6',['basketball','playing basketball'])) s+=0.5;
+ /* Q2: Danial=b swim, Mohsen=d draw, Reza=a photos, Aidin=c football — 0.25 each */
+ if(V('m1')==='b') s+=0.25;
+ if(V('m2')==='d') s+=0.25;
+ if(V('m3')==='a') s+=0.25;
+ if(V('m4')==='c') s+=0.25;
 
-  if(has('h1',['rest','some rest'])) s+=0.5;
-  if(has('h2',['cold'])) s+=0.5;
-  if(has('h3',['tooth','toothache'])) s+=0.5;
-  if(has('h4',['computer'])) s+=0.5;
+ /* Q3: 0.5 each */
+ if(has('f1',['ride','bicycle','bike'])) s+=0.5;
+ if(has('f2',['make','cake'])) s+=0.5;
+ if(has('f3',['swim'])) s+=0.5;
+ if(has('f4',['puzzle','do a puzzle'])) s+=0.5;
+ if(has('f5',['tell','stor'])) s+=0.5;
+ if(has('f6',['basketball','playing basketball'])) s+=0.5;
 
-  if(s>8) s=8;
-  s=Math.round(s*100)/100;
-  var pct=Math.round(s/8*100);
-  var nm=document.getElementById('n1').value.trim();
-  var fam=document.getElementById('n2').value.trim();
-  var fat=document.getElementById('n3').value.trim();
-  d.n++;
-  d.last=nm+' '+fam+' — '+s+' / 8 — '+pct+'٪';
-  localStorage.setItem(K,JSON.stringify(d));
-  document.querySelectorAll('.pg').forEach(function(x){x.style.display='none'});
-  document.getElementById('out').style.display='block';
-  document.getElementById('stu_info').innerHTML=
-    '<b>نام:</b> '+nm+'<br>'+
-    '<b>نام خانوادگی:</b> '+fam+'<br>'+
-    '<b>نام پدر:</b> '+fat;
-  document.getElementById('sc').innerHTML=s;
-  document.getElementById('pc').innerHTML='درصد: '+pct+'٪';
-  document.getElementById('msg').innerHTML='تلاش '+d.n+' از ۱';
+ /* Q4: 0.5 each */
+ if(has('h1',['rest','some rest'])) s+=0.5;
+ if(has('h2',['cold'])) s+=0.5;
+ if(has('h3',['tooth','toothache'])) s+=0.5;
+ if(has('h4',['computer'])) s+=0.5;
+
+ if(s>8) s=8;
+ s=Math.round(s*100)/100;
+ var pct=Math.round(s/8*100);
+ var nm=document.getElementById('n1').value.trim();
+ var fam=document.getElementById('n2').value.trim();
+ var fat=document.getElementById('n3').value.trim();
+ d.n++;
+ d.last=nm+' '+fam+' — '+s+' / 8 — '+pct+'٪';
+ localStorage.setItem(K,JSON.stringify(d));
+ document.querySelectorAll('.pg').forEach(function(x){x.style.display='none'});
+ document.getElementById('out').style.display='block';
+ // ارسال نتیجه به گوگل شیت
+ try {
+  if (SCRIPT_URL && SCRIPT_URL.indexOf('http') === 0) {
+   fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'text/plain'},
+    body: JSON.stringify({
+     datetime: new Date().toLocaleString('fa-IR'),
+     firstName: nm,
+     lastName: fam,
+     fatherName: fat,
+     score: s,
+     percent: pct,
+     exam: 'پایه هشتم',
+     attempt: d.n
+    })
+   });
+  }
+ } catch(e) {}
+
+ document.getElementById('stu_info').innerHTML=
+  '<b>نام:</b> '+nm+'<br>'+
+  '<b>نام خانوادگی:</b> '+fam+'<br>'+
+  '<b>نام پدر:</b> '+fat;
+ document.getElementById('sc').innerHTML=s+' / 8';
+ document.getElementById('pc').innerHTML='درصد: '+pct+'٪';
+ document.getElementById('msg').innerHTML='تلاش '+d.n+' از ۲';
 }
+
 document.addEventListener('copy',function(e){e.preventDefault()});
 document.addEventListener('cut',function(e){e.preventDefault()});
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
+document.addEventListener('keyup',function(e){if(e.key==='PrintScreen'){navigator.clipboard&&navigator.clipboard.writeText('');}});
+
 </script>
 </body>
 </html>
